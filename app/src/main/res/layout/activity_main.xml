@@ -1,0 +1,112 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="#1A1A1A"
+    android:padding="16dp">
+
+    <!-- Заголовок -->
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Герои Dota 2"
+        android:textSize="28sp"
+        android:textColor="#D4AF37"
+        android:textStyle="bold"
+        android:gravity="center"
+        android:layout_marginBottom="24dp" />
+
+    <!-- Кнопки для выбора героя -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:gravity="center"
+        android:layout_marginBottom="16dp">
+
+        <Button
+            android:id="@+id/buttonPudge"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="Pudge"
+            android:layout_margin="4dp"
+            android:backgroundTint="#8B1A1A"
+            android:textColor="#FFFFFF" />
+
+        <Button
+            android:id="@+id/buttonInvoker"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="Invoker"
+            android:layout_margin="4dp"
+            android:backgroundTint="#2E8B57"
+            android:textColor="#FFFFFF" />
+
+        <Button
+            android:id="@+id/buttonJuggernaut"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="Juggernaut"
+            android:layout_margin="4dp"
+            android:backgroundTint="#1E3A8A"
+            android:textColor="#FFFFFF" />
+    </LinearLayout>
+
+    <!-- Раздел 1: Статический фрагмент (Pudge) -->
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="1. Статический фрагмент - Pudge"
+        android:textColor="#E0E0E0"
+        android:textSize="16sp"
+        android:textStyle="bold"
+        android:layout_marginTop="16dp"
+        android:layout_marginBottom="8dp" />
+
+    <fragment
+        android:id="@+id/staticFragment"
+        android:name="com.example.dota2heroesfragment.FirstFragment"
+        android:layout_width="match_parent"
+        android:layout_height="150dp"
+        android:layout_marginBottom="16dp" />
+
+    <!-- Раздел 2: Динамический фрагмент (меняется) -->
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="2. Динамический фрагмент (нажми кнопки выше)"
+        android:textColor="#E0E0E0"
+        android:textSize="16sp"
+        android:textStyle="bold"
+        android:layout_marginBottom="8dp" />
+
+    <FrameLayout
+        android:id="@+id/dynamicFragmentContainer"
+        android:layout_width="match_parent"
+        android:layout_height="150dp"
+        android:background="#333333"
+        android:layout_marginBottom="16dp" />
+
+    <!-- Раздел 3: FragmentContainerView (Invoker) -->
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="3. FragmentContainerView - Invoker"
+        android:textColor="#E0E0E0"
+        android:textSize="16sp"
+        android:textStyle="bold"
+        android:layout_marginBottom="8dp" />
+
+    <androidx.fragment.app.FragmentContainerView
+        android:id="@+id/navHostFragment"
+        android:name="com.example.dota2heroesfragment.SecondFragment"
+        android:layout_width="match_parent"
+        android:layout_height="150dp"
+        android:layout_marginBottom="16dp" />
+
+</LinearLayout>
